@@ -172,8 +172,11 @@ Notre API vous autorise à réaliser :
 Si vous dépassez l'une ou l'autre de ces limitations, vous receverez un code d'erreur 429, avec un message "Retry later" dans le corps de la réponse et vous pouvez connaitre le temps restant avant de pouvoir refaire une requête en consultant l'entête "Retry-After" de la réponse (nombre de secondes).
 
 Afin de suivre vos quotas, vous pouvez consulter les champs d'entête suivant:
-* X-RateLimit-Limit: nombre total de requêtes autorisées
-* X-RateLimit-Remaining: nombre total de requêtes restantes
+* X-RateLimit-Limit: nombre total de requêtes autorisées (par période de 5 minutes, sauf si vous approchez la limite journalière, auquel cas c'est cette limite qui sera indiquée)
+* X-RateLimit-Remaining: nombre total de requêtes restantes (même remarque que pour X-RateLimit-Limit)
+* X-RateLimit-Limit-Day: nombre total de requêtes autorisées par jour
+* X-RateLimit-Remaining-Day: nombre total de requêtes restantes par jour
+* X-RateLimit-Reset-Day: timestamp indiquant quand le quota journalier sera réinitialisé (en secondes depuis l'époque Unix)
 
 
 Ces limites sont suffisantes pour un usage normal de notre API. Si vous atteignez régulièrement ces limites, alors nous vous invitons à optimiser vos scripts, par exemple :
