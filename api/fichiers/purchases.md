@@ -8,7 +8,7 @@ nav_order: 300
 {% assign request = site.data.urls.files.purchases -%}
 ## {{ request.method }} {{ request.url }}
 
-Liste de toutes les pièces jointes aux achats, par groupe de {{ site.api.per_page }} résultats.<br/>
+Liste de toutes les pièces jointes aux achats, par groupe de {{ site.api.per_page }} résultats.
 
 ## Paramètres optionnels
 

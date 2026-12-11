@@ -176,6 +176,9 @@ files:
   quotes:
     url: "/firms/FIRM_ID/assets/quotes.json"
     method: GET
+  others:
+    url: "/firms/FIRM_ID/assets/others.json"
+    method: GET
   destroy:
     url: "/firms/FIRM_ID/assets/ID.json"
     method: DELETE

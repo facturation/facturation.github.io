@@ -514,6 +514,8 @@ quote_statuses_choices:
     - '1'
   - - Refusé
     - '9'
+  - - Suivi manuel
+    - manual
   internal: true
 bills_type_choices:
   data:

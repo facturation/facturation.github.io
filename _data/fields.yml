@@ -63,7 +63,7 @@ customer:
 - key: email
   mode: modifiable
   title: Email
-  type: text
+  type: mediumtext
   help:
 - key: mobile
   mode: modifiable
@@ -213,7 +213,7 @@ customer:
 - key: invoice_email
   mode: modifiable
   title: Email facturation
-  type: text
+  type: mediumtext
   help:
 - key: electronic_address
   mode: modifiable
@@ -319,7 +319,7 @@ supplier:
 - key: email
   mode: modifiable
   title: Email
-  type: text
+  type: mediumtext
   help:
 - key: mobile
   mode: modifiable
@@ -334,7 +334,7 @@ supplier:
 - key: notes
   mode: modifiable
   title: Notes internes
-  type: text
+  type: mediumtext
   help:
 - key: vat_number
   mode: modifiable
@@ -551,12 +551,12 @@ quote:
 - key: information
   mode: modifiable
   title: Informations complémentaires
-  type: text
+  type: mediumtext
   help:
 - key: internal_note
   mode: modifiable
   title: Note interne
-  type: text
+  type: mediumtext
   help:
 - key: purchase_number
   mode: modifiable
@@ -582,16 +582,6 @@ quote:
   mode: lecture
   title: Url de téléchargement publique
   type: string(255)
-  help:
-- key: items
-  mode: modifiable
-  title: Lignes de facturation
-  type: array
-  help:
-- key: files
-  mode: lecture
-  title: Fichiers joints
-  type: array
   help:
 - key: api_id
   mode: modifiable
@@ -625,7 +615,7 @@ quote:
   help:
 - key: ignore_quote
   mode: modifiable
-  title: Ne pas faire de suivi de facturation
+  title: Suivi manuel de la facturation
   type: boolean
   help:
 - key: fully_invoiced
@@ -652,6 +642,16 @@ quote:
   mode: lecture
   title: Total TTC estimé en euro
   type: decimal
+  help:
+- key: items
+  mode: modifiable
+  title: Lignes de facturation
+  type: array
+  help:
+- key: files
+  mode: lecture
+  title: Fichiers joints
+  type: array
   help:
 invoice:
 - key: id
@@ -798,12 +798,12 @@ invoice:
 - key: information
   mode: modifiable
   title: Informations complémentaires
-  type: text
+  type: mediumtext
   help:
 - key: internal_note
   mode: modifiable
   title: Note interne
-  type: text
+  type: mediumtext
   help:
 - key: purchase_number
   mode: modifiable
@@ -829,16 +829,6 @@ invoice:
   mode: lecture
   title: Url de téléchargement publique
   type: string(255)
-  help:
-- key: items
-  mode: modifiable
-  title: Lignes de facturation
-  type: array
-  help:
-- key: files
-  mode: lecture
-  title: Fichiers joints
-  type: array
   help:
 - key: api_id
   mode: modifiable
@@ -897,7 +887,7 @@ invoice:
   help:
 - key: payment_ref
   mode: modifiable
-  title: Référence du paiement
+  title: Réf. du paiement
   type: string(255)
   help:
 - key: paid_in_main_currency
@@ -936,15 +926,25 @@ invoice:
   title: Dernière relance
   type: datetime
   help:
-- key: settlements
-  mode: lecture
-  title: Liste des règlements
-  type: array
-  help:
 - key: recurring_invoice_id
   mode: lecture
   title: ID de la facture récurrente associée
   type: int
+  help:
+- key: items
+  mode: modifiable
+  title: Lignes de facturation
+  type: array
+  help:
+- key: files
+  mode: lecture
+  title: Fichiers joints
+  type: array
+  help:
+- key: settlements
+  mode: lecture
+  title: Liste des règlements
+  type: array
   help:
 recurring_invoice:
 - key: id
@@ -1091,12 +1091,12 @@ recurring_invoice:
 - key: information
   mode: modifiable
   title: Informations complémentaires
-  type: text
+  type: mediumtext
   help:
 - key: internal_note
   mode: modifiable
   title: Note interne
-  type: text
+  type: mediumtext
   help:
 - key: purchase_number
   mode: modifiable
@@ -1117,11 +1117,6 @@ recurring_invoice:
   mode: modifiable
   title: Géré par
   type: int
-  help:
-- key: items
-  mode: modifiable
-  title: Lignes de facturation
-  type: array
   help:
 - key: api_id
   mode: modifiable
@@ -1183,6 +1178,11 @@ recurring_invoice:
   title: Transmettre par courriel
   type: boolean
   help:
+- key: items
+  mode: modifiable
+  title: Lignes de facturation
+  type: array
+  help:
 - key: email
   mode: modifiable
   title: Configuration de l'email si la facture doit être transmise par courriel
@@ -1207,7 +1207,7 @@ item:
 - key: title
   mode: modifiable
   title: Libellé
-  type: text
+  type: mediumtext
   help:
 - key: unit_price
   mode: modifiable
@@ -1283,7 +1283,7 @@ purchase:
 - key: title
   mode: modifiable
   title: Libellé
-  type: text
+  type: mediumtext
   help:
 - key: ref
   mode: modifiable
@@ -1332,7 +1332,7 @@ purchase:
   help:
 - key: payment_ref
   mode: modifiable
-  title: Référence du paiement
+  title: Réf. du paiement
   type: string(255)
   help:
 - key: paid_in_main_currency
@@ -1363,7 +1363,7 @@ purchase:
 - key: notes
   mode: modifiable
   title: Notes / Remarques
-  type: text
+  type: mediumtext
   help:
 - key: skip_export
   mode: modifiable
@@ -1425,11 +1425,6 @@ purchase:
   title: Date définitive de la suppression
   type: date
   help:
-- key: files
-  mode: lecture
-  title: Liste des justificatifs
-  type: array
-  help:
 - key: api_id
   mode: modifiable
   title: API - Référence numérique libre
@@ -1439,6 +1434,11 @@ purchase:
   mode: modifiable
   title: API - Texte libre
   type: string(255)
+  help:
+- key: files
+  mode: lecture
+  title: Liste des justificatifs
+  type: array
   help:
 category:
 - key: id
@@ -1506,7 +1506,7 @@ product:
 - key: title
   mode: modifiable
   title: Libellé
-  type: text
+  type: mediumtext
   help:
 - key: unit_price
   mode: modifiable
@@ -1622,5 +1622,5 @@ email:
 - key: message
   mode: modifiable
   title: Message
-  type: text
+  type: mediumtext
   help:

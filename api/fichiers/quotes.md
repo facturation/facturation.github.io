@@ -8,7 +8,7 @@ nav_order: 100
 {% assign request = site.data.urls.files.quotes -%}
 ## {{ request.method }} {{ request.url }}
 
-Liste de toutes les pièces jointes aux devis, par groupe de {{ site.api.per_page }} résultats.<br/>
+Liste de toutes les pièces jointes aux devis, par groupe de {{ site.api.per_page }} résultats.
 
 ## Paramètres optionnels
 
