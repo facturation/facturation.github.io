@@ -165,7 +165,7 @@ Voici quelques erreurs spécifiques:
 
 ## Limitations du nombre de requêtes
 
-Notre API vous autorise à réaliser :
+Chaque entreprise dispose de ses propres quotas de requêtes. Notre API vous autorise à réaliser, pour une entreprise :
 * 600 requêtes par période de 5 minutes, soit en moyenne deux requêtes par seconde
 * 10000 requêtes par jour
 
