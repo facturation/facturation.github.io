@@ -1,7 +1,7 @@
 ---
 - key: today
   title: Date du jour
-  example: 11/12/2026
+  example: 16/12/2026
 - key: month
   title: Ce mois ci
   example: décembre 2026

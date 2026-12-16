@@ -922,7 +922,7 @@ invoice:
   type: boolean
   help:
 - key: overdue_at
-  mode: modifiable
+  mode: lecture
   title: Dernière relance
   type: datetime
   help:
